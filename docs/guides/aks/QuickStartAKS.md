@@ -561,6 +561,8 @@ also see Keycloak document about the [Management Console](https://www.keycloak.o
 
 Ensure you are in the current created realm, then go to **Clients**, search for **spatial** client, open **Credentials**, for security reason **regenerate** the Client Secret and **copy the Client Secret.** You need to specify this value for oauth2.client-secret  as explained in next section.
 
+> NOTE: if keycloak v26.8.2+ is used, also add the client scope: Client->spatial->Client scopes->Add client scope->select 'kc-admin-api'->Add as default
+
 ### Update service config to use your realm in the keycloak
 ```
 kubectl edit cm spatial-config -n spatial-analytics
